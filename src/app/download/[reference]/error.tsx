@@ -1,0 +1,33 @@
+"use client";
+
+import { useEffect } from "react";
+
+export default function DownloadError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    console.error("Download page error", error);
+  }, [error]);
+
+  return (
+    <div className="flex min-h-screen w-full items-center justify-center bg-muted px-4">
+      <div className="max-w-sm space-y-3 rounded-2xl bg-white p-6 text-center shadow-sm">
+        <p className="text-lg font-semibold text-ink">Gagal memuat halaman</p>
+        <p className="text-sm text-muted-foreground">
+          Terjadi kesalahan saat memuat halaman download. Silakan coba lagi.
+        </p>
+        <button
+          type="button"
+          onClick={reset}
+          className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
+        >
+          Coba Lagi
+        </button>
+      </div>
+    </div>
+  );
+}
